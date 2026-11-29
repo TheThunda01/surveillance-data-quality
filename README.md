@@ -1,14 +1,12 @@
 # Surveillance data quality
 
-A weekly positivity curve can move because the number of tests changed. This audit checks the counts behind each point and shows which reports were available on a given date.
+Across 41 weeks in one CDC extract, 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Leaving out the final three weeks raised that figure to 3.265%, a difference of **0.187 percentage points**. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
 
-## Why this project
+The CDC extract covers weeks ending January 3 through October 10, 2026. The audit also calculated positivity using only weeks that ended at least 28 days before the October 20 download. That shorter window retained 92.9% of reported HMPV tests. Both percentages come from the same release, so the difference shows how the choice of weeks affects the summary.
 
-![Weekly test counts for three CDC series, with pooled positivity after excluding recent weeks](docs/figures/denominator-context/denominator-context.png)
+![Weekly test counts for three CDC series, with the final three weeks shaded. HMPV positivity increased by 0.187 percentage points when those weeks were excluded.](docs/figures/denominator-context/denominator-context.png)
 
-The public example follows three national CDC test series for 41 weeks. It compares test counts week by week and recalculates pooled positivity after dropping recent observations. Two smaller synthetic examples show how missing reports and later corrections affect an audit. [Read the figure](docs/denominator-visualization.md)
-
-[Run the examples](#quick-start) · [Read the public audit](results_public/report.md) · [Compare two releases](#capture-and-compare-a-future-release) · [Portfolio guide](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md)
+[Read the public audit](results_public/report.md) · [Explore the figure](docs/denominator-visualization.md) · [Run the examples](#quick-start) · [Portfolio guide](https://github.com/TheThunda01/TheThunda01/blob/main/PROJECT_GUIDE.md)
 
 ## What it does
 
