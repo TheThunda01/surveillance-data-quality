@@ -1,20 +1,34 @@
 """Generated reports must retain portable UTF-8 bytes and valid SVG XML."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class TextOutputTests(unittest.TestCase):
+    def assert_report_links(self, output, snapshot):
+        report = (output / 'report.md').resolve()
+        links = dict(re.findall(r'\[([^\]]+)\]\(([^)]+)\)', report.read_text(encoding='utf-8')))
+        for label, target in (
+            ('Snapshot provenance', snapshot / 'manifest.json'),
+            ('Methods', ROOT / 'docs/public-data-methods.md'),
+        ):
+            with self.subTest(label=label):
+                self.assertEqual(urljoin(report.as_uri(), links[label]), target.resolve(strict=True).as_uri())
+                if report.drive == target.resolve().drive:
+                    self.assertFalse(links[label].startswith(('file:', '/')))
+
     def test_public_cli_emits_utf8_report_and_parseable_svg(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / 'public'
+            output = Path(directory) / 'my-results/public'
             result = subprocess.run(
                 [sys.executable, str(ROOT / 'src/public_audit.py'), '--output', str(output)],
                 cwd=ROOT, capture_output=True, text=True,
@@ -31,10 +45,11 @@ class TextOutputTests(unittest.TestCase):
                 self.assertNotIn(b'\r\n', (output / filename).read_bytes())
             audit = json.loads((output / 'audit.json').read_text(encoding='utf-8'))
             self.assertEqual(audit['input_rows'], 123)
+            self.assert_report_links(output, ROOT / 'data/public')
 
-    def test_chart_uses_supplied_capture_metadata(self):
+    def test_chart_and_report_use_supplied_capture(self):
         with tempfile.TemporaryDirectory() as directory:
-            snapshot = Path(directory) / 'synthetic-later-capture'
+            snapshot = Path(directory) / 'synthetic capture #2 (later)'
             output = Path(directory) / 'output'
             shutil.copytree(ROOT / 'data/public', snapshot)
             path = snapshot / 'manifest.json'
@@ -50,6 +65,7 @@ class TextOutputTests(unittest.TestCase):
             chart = (output / 'weekly_positivity.svg').read_text(encoding='utf-8')
             self.assertIn('2026-01-03–2026-10-10. Retrieved 2026-10-21.', chart)
             self.assertNotIn('Retrieved Oct 20, 2026', chart)
+            self.assert_report_links(output, snapshot)
 
 
 if __name__ == '__main__':

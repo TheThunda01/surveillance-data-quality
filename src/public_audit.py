@@ -9,6 +9,7 @@ from html import escape
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from audit import nonnegative_integer, parse_date, read_csv
 from snapshot_contract import validate_manifest
@@ -292,6 +293,16 @@ def display_number(value, digits=3, signed=False):
     return format(value, f'{"+" if signed else ""}.{digits}f')
 
 
+def report_link(output: Path, target: Path) -> str:
+    """Build a Markdown destination relative to the generated report."""
+    target = target.resolve()
+    output = output.resolve()
+    if target.drive != output.drive:
+        # Windows cannot express a relative path across drives.
+        return target.as_uri()
+    return quote(target.relative_to(output, walk_up=True).as_posix())
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot',type=Path,default=ROOT/'data/public')
@@ -336,7 +347,9 @@ def main():
         '| Series | Evaluable consecutive pairs | Flagged for review | Largest absolute change |', '| --- | ---: | ---: | ---: |']
         report += [f"| {r['pathogen']} | {r['evaluable_consecutive_pairs']} | {r['flagged_pairs']} | {display_number(100*r['largest_absolute_change_fraction'] if r['largest_absolute_change_fraction'] is not None else None,2)}% |" for r in diagnostics['summary']]
         report += ['', '[Inspect the week-level counts and ratios](denominator_changes.csv). A change can reflect testing, participation, calendar effects, or other factors; this file does not identify its cause and is not an incidence or outbreak indicator.', '']
-        report += ['', 'No adjustment for underreporting, causal effect, or outbreak forecast is fitted. The `posted` field is treated as release metadata, never as an individual laboratory submission date. See the methods for why complete-looking rows can still be provisional.','',f"[Original dataset]({manifest['source_page']}) · [Snapshot provenance](../data/public/manifest.json) · [Methods](../docs/public-data-methods.md)",'']
+        provenance_link = report_link(args.output, args.snapshot / 'manifest.json')
+        methods_link = report_link(args.output, ROOT / 'docs/public-data-methods.md')
+        report += ['', 'No adjustment for underreporting, causal effect, or outbreak forecast is fitted. The `posted` field is treated as release metadata, never as an individual laboratory submission date. See the methods for why complete-looking rows can still be provisional.','',f"[Original dataset]({manifest['source_page']}) · [Snapshot provenance]({provenance_link}) · [Methods]({methods_link})",'']
         (args.output/'report.md').write_text('\n'.join(report), encoding='utf-8', newline='\n')
         print(json.dumps({'input_rows':result['input_rows'],'expected_rows':result['expected_rows'],'summary':result['summary']},indent=2))
     except (ValueError,KeyError,OSError,csv.Error) as error:

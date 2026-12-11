@@ -2,6 +2,10 @@
 
 Across 41 weeks in one CDC extract, 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Leaving out the final three weeks raised that figure to 3.265%, a difference of **0.187 percentage points**. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
 
+## Why this project
+
+How much does a positivity estimate depend on the weeks you include? This audit shows how many tests contributed to each estimate and flags missing or suppressed counts. A separate comparison checks for revisions when you have two releases.
+
 The CDC extract covers weeks ending January 3 through October 10, 2026. The audit also calculated positivity using only weeks that ended at least 28 days before the October 20 download. That shorter window retained 92.9% of reported HMPV tests. Both percentages come from the same release, so the difference shows how the choice of weeks affects the summary.
 
 ![Weekly test counts for three CDC series, with the final three weeks shaded. HMPV positivity increased by 0.187 percentage points when those weeks were excluded.](docs/figures/denominator-context/denominator-context.png)
@@ -26,6 +30,8 @@ python -m unittest discover -s tests -v
 ```
 
 Run these commands from the repository root. The public analysis verifies the pinned file's SHA-256 checksum, a fingerprint of its bytes, before reading its records. The commands write to three separate directories under `my-results/`, preserving the committed examples linked below. Omitting `--output` replaces files in the corresponding committed result directory.
+
+The generated public report links to the manifest for the snapshot you used and to the methods in this checkout. Keep those files in their relative locations when moving the report. On Windows, links across drives use local file URLs, so check them before sharing.
 
 | Example | Input | What to read |
 | --- | --- | --- |
