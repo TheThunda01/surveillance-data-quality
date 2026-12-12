@@ -1,12 +1,20 @@
-# Put the denominator beside the comparison
+# Weekly test counts and pooled positivity
 
 The shaded dates on the weekly charts show which observations the longest exclusion window drops. For the saved release, the 28-day cutoff drops three observed weeks. HMPV pooled positivity then rises by 0.187 percentage points, while 92.9% of tests remain in the denominator.
 
-The existing weekly positivity chart is supplemented by a view of **reported test counts** and the **change in pooled positivity after excluding recent weeks**. Each category retains its own denominator. The right-hand panels annotate how much of that category's test denominator remains in each window.
+Read across each row. The left panel shows weekly test counts. The right panel shows how much pooled positivity changes and what share of that category’s tests remain in each window.
 
 ![Reported denominators and observation-window sensitivity](figures/denominator-context/denominator-context.svg)
 
-For the pinned release, excluding weeks newer than 28 days retains about 93% of tests in each category. The HMPV pooled percentage rises by about 0.187 percentage points; the Adenovirus and PIV changes are smaller. These numbers are directly reconciled to the saved weekly counts. They describe sensitivity to an observation window within one release, not historical revisions, laboratory completeness, or population prevalence. See the [source methods](public-data-methods.md) and [original report](../results_public/report.md).
+## Check the HMPV calculation
+
+Filter the [archived CDC rows](../data/public/nrevss_national_2026.csv) to `pathogen = HMPV`. Sum `detections` and `tests` separately before dividing. This gives each reported test equal weight, even when the weekly totals differ.
+
+- All 41 weeks give 100 × 24,375 / 791,964 = **3.078%**.
+- The cutoff date was September 22, 2026, 28 days before the [October 20 download](../data/public/manifest.json). The last eligible week ended September 19. The 38 eligible weeks give 100 × 24,015 / 735,578 = **3.265%**.
+- Subtracting the eligible counts from the full counts leaves 360 positive tests out of 56,386 in the three excluded weeks, or **0.638%**.
+
+The [window comparison](../results_public/trailing_window_sensitivity.csv) subtracts the full-window percentage from each shorter-window percentage before rounding. The HMPV change is **+0.187 percentage points**. Comparing revisions would require observations for the same weeks from more than one release. See the [source methods](public-data-methods.md) and [original report](../results_public/report.md).
 
 ## Reproduction and checks
 

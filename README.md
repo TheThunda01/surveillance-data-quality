@@ -1,12 +1,22 @@
 # Surveillance data quality
 
-Across 41 weeks in one CDC extract, 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Leaving out the final three weeks raised that figure to 3.265%, a difference of **0.187 percentage points**. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
+Across 41 weeks of [CDC laboratory data](https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb), 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Excluding the last three weeks raised the pooled percentage to 3.265%. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
 
 ## Why this project
 
 How much does a positivity estimate depend on the weeks you include? This audit shows how many tests contributed to each estimate and flags missing or suppressed counts. A separate comparison checks for revisions when you have two releases.
 
-The CDC extract covers weeks ending January 3 through October 10, 2026. The audit also calculated positivity using only weeks that ended at least 28 days before the October 20 download. That shorter window retained 92.9% of reported HMPV tests. Both percentages come from the same release, so the difference shows how the choice of weeks affects the summary.
+### Why the percentage went up
+
+The audit divides the total number of positive tests by the total number of tests in each window. The last three weeks had lower positivity than the preceding 38 weeks, so leaving them out raised the pooled result by **0.187 percentage points**.
+
+| HMPV window by week ending in 2026 | Weeks | Positive tests | Tests | Pooled positivity |
+| --- | ---: | ---: | ---: | ---: |
+| January 3 to October 10 | 41 | 24,375 | 791,964 | 3.078% |
+| January 3 to September 19 | 38 | 24,015 | 735,578 | 3.265% |
+| September 26 to October 10 (excluded) | 3 | 360 | 56,386 | 0.638% |
+
+All three rows use the [same October 20 download](data/public/manifest.json). The shorter window keeps weeks ending at least 28 days before download and retains 92.9% of HMPV tests. These [calculations from weekly counts](docs/denominator-visualization.md#check-the-hmpv-calculation) cannot tell us whether any reports arrived late.
 
 ![Weekly test counts for three CDC series, with the final three weeks shaded. HMPV positivity increased by 0.187 percentage points when those weeks were excluded.](docs/figures/denominator-context/denominator-context.png)
 
@@ -67,7 +77,7 @@ All **123 requested series-week records** were present and usable in the capture
 | Human metapneumovirus (HMPV) | 24,375 / 791,964 | 3.078% |
 | Parainfluenza viruses (PIV) | 23,015 / 875,604 | 2.628% |
 
-These are summaries of reported tests. A complete extract does not establish complete laboratory reporting, unique-patient coverage, population prevalence, or clinical validity. Each category keeps its own denominator; counts are never pooled across categories. This is a data-quality worked example, not an outbreak forecast.
+Each category uses its own test counts. The [weekly data](data/public/nrevss_national_2026.csv) give no count of unique people tested. Finding all requested records in the extract does not establish that every laboratory reported or that these percentages measure population prevalence.
 
 ![Weekly test positivity from the pinned CDC extract](results_public/weekly_positivity.svg)
 
