@@ -126,7 +126,10 @@ def load_context(directory: Path):
         windows[name].append({"days": days, "cutoff": cutoff, "delta_pp": delta, "retained": retained})
     if set(windows) != set(weekly):
         raise ValueError("Every series needs a sensitivity table")
+    window_days = {days for _, days in seen}
     for values in windows.values():
+        if {item["days"] for item in values} != window_days:
+            raise ValueError("Every series needs the same exclusion windows for comparison")
         values.sort(key=lambda item: item["days"])
     return dict(weekly), dict(windows)
 

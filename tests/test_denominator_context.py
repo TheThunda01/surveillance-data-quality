@@ -16,7 +16,8 @@ class ContextTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.path = Path(self.temp.name)
+        # macOS can route its temporary directory through /var, a symlink.
+        self.path = Path(self.temp.name).resolve()
         for name in ("weekly_audit.csv", "trailing_window_sensitivity.csv"):
             shutil.copyfile(ROOT / "results_public" / name, self.path / name)
 
@@ -52,6 +53,11 @@ class ContextTests(unittest.TestCase):
     def test_mismatched_sensitivity_rejected(self):
         self.change("trailing_window_sensitivity.csv", lambda rows: rows[0].update(tests="1"))
         with self.assertRaisesRegex(ValueError, "tests disagrees"):
+            load_context(self.path)
+
+    def test_series_with_a_missing_window_is_rejected(self):
+        self.change("trailing_window_sensitivity.csv", lambda rows: rows.pop(3))
+        with self.assertRaisesRegex(ValueError, "same exclusion windows"):
             load_context(self.path)
 
     def test_exclusion_label_must_match_cutoff(self):
@@ -98,7 +104,7 @@ class ContextTests(unittest.TestCase):
 
     def test_unrelated_provenance_is_not_replaced(self):
         with tempfile.TemporaryDirectory() as destination:
-            output = Path(destination)
+            output = Path(destination).resolve()
             marker = output / "provenance.json"
             marker.write_bytes(b'{"source": "another workflow"}')
             with self.assertRaisesRegex(ValueError, "does not belong"):
@@ -112,7 +118,7 @@ class ContextTests(unittest.TestCase):
 
     def test_output_hardlink_preserves_original_file(self):
         with tempfile.TemporaryDirectory() as destination:
-            output = Path(destination)
+            output = Path(destination).resolve()
             source = self.path / "keep.json"
             source.write_bytes(b'keep these bytes')
             os.link(source, output / "provenance.json")

@@ -16,6 +16,12 @@ Filter the [archived CDC rows](../data/public/nrevss_national_2026.csv) to `path
 
 The [window comparison](../results_public/trailing_window_sensitivity.csv) subtracts the full-window percentage from each shorter-window percentage before rounding. The HMPV change is **+0.187 percentage points**. Comparing revisions would require observations for the same weeks from more than one release. See the [source methods](public-data-methods.md) and [original report](../results_public/report.md).
 
+## When a change rounds to zero
+
+The [PIV rows](../results_public/trailing_window_sensitivity.csv) illustrate why precision matters. At seven days the count is unchanged. At 14 days, 22,563 of 858,407 tests were positive, compared with 23,015 of 875,604 in the full window. Their percentages differ by about **+0.00000212 percentage points**. The report shows extra digits when rounding would hide the direction. This describes the arithmetic alone.
+
+The figure checks that each series includes the same exclusion windows. A missing row would otherwise make two panels appear comparable while using different cutoffs.
+
 ## Reproduction and checks
 
 The audit remains dependency-free. Use a separate optional plotting environment with Python 3.12 or later:

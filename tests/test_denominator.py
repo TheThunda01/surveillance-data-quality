@@ -6,7 +6,20 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from public_audit import denominator_changes, audit_snapshot, load_snapshot
+from public_audit import denominator_changes, audit_snapshot, load_snapshot, display_number
+
+
+class NumberDisplayTests(unittest.TestCase):
+    def test_undefined_values_do_not_get_a_percent_sign(self):
+        self.assertEqual(display_number(None, percent=True), "undefined")
+        self.assertEqual(display_number(0, percent=True), "0.000%")
+        self.assertEqual(display_number(0.000002, percent=True), "0.000002%")
+
+    def test_small_changes_keep_direction_and_zeros_stay_zero(self):
+        for value, expected in [(2.12167e-6, "+0.00000212"), (-2.12167e-6, "-0.00000212"),
+                                (0.0, "+0.0000"), (0.187, "+0.1870"), (None, "undefined")]:
+            with self.subTest(value=value):
+                self.assertEqual(display_number(value, 4, True), expected)
 
 
 def slot(week,tests,status='usable',series='A'):

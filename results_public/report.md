@@ -30,7 +30,7 @@ The trailing-window analysis excludes weeks newer than 0, 7, 14, or 28 days befo
 | HMPV | 28 | 38 | 92.88% | +0.1870 |
 | PIV | 0 | 41 | 100.00% | +0.0000 |
 | PIV | 7 | 41 | 100.00% | +0.0000 |
-| PIV | 14 | 40 | 98.04% | +0.0000 |
+| PIV | 14 | 40 | 98.04% | +0.00000212 |
 | PIV | 28 | 38 | 93.14% | +0.0175 |
 
 ## Did the weekly test denominator change sharply?

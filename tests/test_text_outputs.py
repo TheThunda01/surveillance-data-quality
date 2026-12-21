@@ -41,6 +41,8 @@ class TextOutputTests(unittest.TestCase):
             self.assertEqual(root.tag, '{http://www.w3.org/2000/svg}svg')
             report = (output / 'report.md').read_bytes().decode('utf-8')
             self.assertIn('2026-01-03–2026-10-10', report)
+            self.assertIn('| PIV | 14 | 40 | 98.04% | +0.00000212 |', report)
+            self.assertIn('| PIV | 7 | 41 | 100.00% | +0.0000 |', report)
             for filename in ('report.md', 'weekly_positivity.svg', 'audit.json'):
                 self.assertNotIn(b'\r\n', (output / filename).read_bytes())
             audit = json.loads((output / 'audit.json').read_text(encoding='utf-8'))

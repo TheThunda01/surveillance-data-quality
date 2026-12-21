@@ -287,10 +287,15 @@ def chart(slots:list[dict],path:Path,manifest:dict):
     path.write_text('\n'.join(chunks)+'\n', encoding='utf-8', newline='\n')
 
 
-def display_number(value, digits=3, signed=False):
+def display_number(value, digits=3, signed=False, *, percent=False):
     if value is None:
         return 'undefined'
-    return format(value, f'{"+" if signed else ""}.{digits}f')
+    sign = "+" if signed else ""
+    label = format(value, f"{sign}.{digits}f")
+    # A small nonzero change must stay distinct from an unchanged window.
+    if value != 0 and float(label) == 0:
+        label = format(Decimal(format(value, ".3g")), f"{sign}f")
+    return label + ("%" if percent else "")
 
 
 def report_link(output: Path, target: Path) -> str:
@@ -335,17 +340,17 @@ def main():
         f"Pinned extract: **{manifest['selection']['first_week_end']}–{manifest['selection']['last_week_end']}**, retrieved **{captured}**. Source: CDC. This project is not endorsed by CDC or the U.S. government. The source data are freely available from the linked CDC dataset.",'',
         'This audit describes data in one extracted release. It does not measure the fraction of all laboratories reporting or the completeness of infections in the population.','',
         '| Series | Usable / expected weeks | Positive tests / tests | Pooled positivity |', '| --- | --- | --- | --- |']
-        report += [f"| {r['pathogen']} | {r['usable_weeks']} / {r['expected_weeks']} | {r['detections']:,} / {r['tests']:,} | {display_number(r['pooled_percent_positive'])}% |" for r in result['summary']]
+        report += [f"| {r['pathogen']} | {r['usable_weeks']} / {r['expected_weeks']} | {r['detections']:,} / {r['tests']:,} | {display_number(r['pooled_percent_positive'], percent=True)} |" for r in result['summary']]
         report += ['', '![Weekly unsmoothed test positivity](weekly_positivity.svg)','',
         'All three numerator/denominator pairs remain separate. Do not add them as unique people or compare pooled ratios as if they came from identical tested populations.','',
         '## What changes when recent weeks are held out?','',
         'The trailing-window analysis excludes weeks newer than 0, 7, 14, or 28 days before the analysis date. It reuses the same retrieved release. It is a sensitivity analysis of the observation window, **not** a recovery of values that were reported on an earlier date.','',
         '| Series | Days held out | Usable weeks | Retained test denominator | Positivity change (percentage points) |', '| --- | ---: | ---: | ---: | ---: |']
-        report += [f"| {r['pathogen']} | {r['exclude_weeks_newer_than_days']} | {r['usable_weeks']} | {display_number(100*r['retained_test_denominator_fraction'] if r['retained_test_denominator_fraction'] is not None else None, 2)}% | {display_number(r['change_from_all_weeks_pp'], 4, True)} |" for r in sensitivity]
+        report += [f"| {r['pathogen']} | {r['exclude_weeks_newer_than_days']} | {r['usable_weeks']} | {display_number(100*r['retained_test_denominator_fraction'] if r['retained_test_denominator_fraction'] is not None else None, 2, percent=True)} | {display_number(r['change_from_all_weeks_pp'], 4, True)} |" for r in sensitivity]
         report += ['', '## Did the weekly test denominator change sharply?', '',
         f"The review flag uses an absolute week-to-week test-count change **greater than {100*diagnostics['threshold_fraction']:.1f}%**. It compares consecutive usable calendar weeks only; a missing week or zero previous denominator leaves the ratio undefined. This setting is a demonstration choice, not a validated universal cutoff. Flagged records remain in every analysis.", '',
         '| Series | Evaluable consecutive pairs | Flagged for review | Largest absolute change |', '| --- | ---: | ---: | ---: |']
-        report += [f"| {r['pathogen']} | {r['evaluable_consecutive_pairs']} | {r['flagged_pairs']} | {display_number(100*r['largest_absolute_change_fraction'] if r['largest_absolute_change_fraction'] is not None else None,2)}% |" for r in diagnostics['summary']]
+        report += [f"| {r['pathogen']} | {r['evaluable_consecutive_pairs']} | {r['flagged_pairs']} | {display_number(100*r['largest_absolute_change_fraction'] if r['largest_absolute_change_fraction'] is not None else None, 2, percent=True)} |" for r in diagnostics['summary']]
         report += ['', '[Inspect the week-level counts and ratios](denominator_changes.csv). A change can reflect testing, participation, calendar effects, or other factors; this file does not identify its cause and is not an incidence or outbreak indicator.', '']
         provenance_link = report_link(args.output, args.snapshot / 'manifest.json')
         methods_link = report_link(args.output, ROOT / 'docs/public-data-methods.md')
