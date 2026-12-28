@@ -1,0 +1,928 @@
+{
+  "id" : "rgnm-fkqb",
+  "name" : "Percent positivity of respiratory viruses by nucleic acid amplification tests (NAATs), as reported on the National Respiratory and Enteric Virus Surveillance System (NREVSS) Dashboard",
+  "assetType" : "dataset",
+  "attribution" : "CDC",
+  "attributionLink" : "https://www.cdc.gov/nrevss/php/dashboard/index.html",
+  "averageRating" : 0,
+  "category" : "Laboratory Surveillance",
+  "createdAt" : 1764363978,
+  "description" : "More than 450 public health and clinical laboratories located throughout the United States participate in laboratory-based surveillance through CDC's National Respiratory and Enteric Virus Surveillance System (NREVSS) for respiratory adenovirus, common human coronaviruses (HCOV), human metapneumovirus (HMPV), influenza, parainfluenza viruses (PIV), rhinoviruses/enteroviruses (RV/EV), respiratory syncytial virus (RSV), and severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), the virus that causes COVID-19. The dataset contains aggregate counts of the total tests performed for these viruses and positive detections reported to NREVSS since July 2019. Data from all 50 states, the District of Columbia, Puerto Rico, and the U.S. Virgin Islands are included. These data are reported weekly on a voluntary basis. Laboratories do not report demographic data through NREVSS. Testing practices vary, and the number of participating laboratories changes from year to year. All data are provisional and subject to change. Reporting is less complete for the past 1 week, and more complete (>90%) for the period 2 weeks earlier. Data can be updated for up to 2 years after the initial reporting week. Discrepancies may be noted and updated at the discretion of the NREVSS data stewards and key stakeholders.\n\nWhile NREVSS strives to present the most precise estimates of respiratory viral trends with reporting burden minimized for participating laboratories, there are several inherent limitations to this surveillance system. NREVSS does not collect patient-specific demographic information, clinical data, or outcomes (e.g., hospitalization or death). Multiple specimens may be collected from a single patient, so NREVSS results reflect the number of tests performed rather than the number of patients tested.\n\nParticipating laboratories vary in size, testing capabilities, and areas served. Some institutions may receive specimens from sites across a given state or even from multiple states. NREVSS cannot be used to determine the prevalence or incidence of infection. NREVSS counts reflect the latest data reported from participating laboratories and may not match data presented by various jurisdictions.\nThe national and regional NREVSS data described here are available, beginning from July 6, 2019. Data are also visualized on the NREVSS dashboard at the following URL: https://www.cdc.gov/nrevss/php/dashboard/index.html\n\nFor more information on NREVSS and COVID-19 surveillance please visit https://www.cdc.gov/nrevss/php/dashboard/index.html and https://data.cdc.gov/Laboratory-Surveillance/Percent-Positivity-of-COVID-19-Nucleic-Acid-Amplif/gvsb-yw6g/about_data. \nThe regional RSV data available at https://data.cdc.gov/Laboratory-Surveillance/Percent-Positivity-of-Respiratory-Syncytial-Virus-/3cxc-4k8q/about_data\nrepresent averaged values that CDC calculates from testing reports. These average estimates differ from the raw regional RSV laboratory data displayed on the CDC dashboard. The national RSV data available at  https://data.cdc.gov/Laboratory-Surveillance/Percent-Positivity-of-Respiratory-Syncytial-Virus-/3cxc-4k8q/about_data are the same values included in the dashboard.\n\nData for all NREVSS pathogens are reported at the national and HHS regional levels. The prior two years of state level data are shared for RSV and SARS-CoV-2. Data for all influenza clinical laboratories and public health laboratories (the U.S. Influenza collaborating laboratories [ICL]) are shared through the influenza virologic surveillance and are available here: https://www.cdc.gov/fluview/?CDC_AAref_Val=https://www.cdc.gov/flu/weekly/overview.htm. The ten (10) U.S. Department of HHS regions are defined here: https://www.hhs.gov/about/agencies/iea/regional-offices/index.html.\n\nAdenovirus, HCOV, HMPV, PIV, RSV, RV/EV and SARS-COV-2 data include only nucleic acid amplification test (NAAT) results, which include reverse transcription-polymerase chain reaction (RT-PCR) test results reported from clinical, public health, and commercial laboratories (https://www.cdc.gov/nrevss/php/participating-labs/index.html). These data exclude antigen, antibody, culture, and at-home testing results.\n\nNREVSS data are reported from laboratories in all U.S. states and some territories across the 10 HHS regions. Because the NRVESS data originate from a voluntary, sentinel network of participating laboratories, results may vary geographically because of true geographic variation in circulation or variation in testing practices at participating laboratories. The data do not include all test results from within a jurisdiction; therefore, they do not reflect all NAATs performed on respiratory specimens collected in the area or region, or nationally. \n\nPercent positivity is a surveillance metric used to monitor respiratory virus activity over time and by area. Percent positivity is calculated by dividing the number of positive NAAT results by the total number of NAATs performed, then multiplying by 100 [(number of positive NAAT results / total number of NAATs performed) x 100]. The state-level data are the moving average number of RSV and SARS-CoV-2 tests that were performed, and the moving average percent of those that were positive (positivity) during a 3-week period (i.e., the specified week, and the weeks immediately preceding and following it). This is also known as a centered, 3-week moving average. The state level detections (counts) displayed for RSV and SARS-CoV-2 are the 5-week moving average (i.e., the 4 previous and current weeks) in accordance with the recommendations for assessing RSV trends by detections (https://academic.oup.com/jid/article/216/3/345/3860464). For the 3-week and 5-week moving averages, the most recent reporting week is calculated using only the current and previous weeks, since data for the following week are not yet available.\n\nFor more information about NREVSS, please see: https://www.cdc.gov/nrevss/php/dashboard/index.html.",
+  "diciBackend" : false,
+  "displayType" : "table",
+  "downloadCount" : 3845,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "locked" : false,
+  "newBackend" : true,
+  "numberOfComments" : 0,
+  "oid" : 41774681,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1764608062,
+  "publicationGroup" : 20184666,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1797624986,
+  "rowsUpdatedBy" : "jrex-gx4n",
+  "tableId" : 20184666,
+  "totalTimesRated" : 0,
+  "viewCount" : 17163,
+  "viewLastModified" : 1797624961,
+  "viewType" : "tabular",
+  "approvals" : [ {
+    "reviewedAt" : 1765573254,
+    "reviewedAutomatically" : true,
+    "state" : "approved",
+    "submissionId" : 7250084,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1765573254,
+    "targetAudience" : "public",
+    "workflowId" : 2100,
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "endedAt" : 1765573254,
+      "failureCount" : 0,
+      "startedAt" : 1765573254,
+      "status" : "success"
+    },
+    "submitter" : {
+      "id" : "jrex-gx4n",
+      "displayName" : "Surveillance and Analytics Team"
+    }
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ {
+    "id" : 622069727,
+    "name" : "Mmwrweek_end",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date of the last day of the week (Saturday) for the reported data",
+    "fieldName" : "mmwrweek_end",
+    "position" : 1,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 163728313,
+    "cachedContents" : {
+      "non_null" : "74637",
+      "largest" : "2026-12-12T00:00:00.000",
+      "null" : "1",
+      "top" : [ {
+        "item" : "2025-08-16T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-04-19T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-05-31T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-09-06T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2026-03-14T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2026-03-21T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-02-22T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2026-01-17T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-10-25T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-12-20T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-03-01T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-06-21T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2026-04-04T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-05-24T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-01-25T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-03-08T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-12-27T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-11-15T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-12-06T00:00:00.000",
+        "count" : "269"
+      }, {
+        "item" : "2025-09-13T00:00:00.000",
+        "count" : "269"
+      } ],
+      "smallest" : "2019-07-06T00:00:00.000",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069726,
+    "name" : "Level",
+    "dataTypeName" : "text",
+    "description" : "Geographic level (national, HHS region or state)",
+    "fieldName" : "level",
+    "position" : 2,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728312,
+    "cachedContents" : {
+      "non_null" : "74637",
+      "largest" : "State",
+      "null" : "1",
+      "top" : [ {
+        "item" : "State",
+        "count" : "10738"
+      }, {
+        "item" : "Region 9",
+        "count" : "5809"
+      }, {
+        "item" : "Region 8",
+        "count" : "5809"
+      }, {
+        "item" : "Region 6",
+        "count" : "5809"
+      }, {
+        "item" : "Region 1",
+        "count" : "5809"
+      }, {
+        "item" : "Region 2",
+        "count" : "5809"
+      }, {
+        "item" : "Region 4",
+        "count" : "5809"
+      }, {
+        "item" : "Region 7",
+        "count" : "5809"
+      }, {
+        "item" : "Region 10",
+        "count" : "5809"
+      }, {
+        "item" : "Region 5",
+        "count" : "5809"
+      }, {
+        "item" : "Region 3",
+        "count" : "5809"
+      }, {
+        "item" : "National",
+        "count" : "5809"
+      } ],
+      "smallest" : "National",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069725,
+    "name" : "State",
+    "dataTypeName" : "text",
+    "description" : "2-digit state abbreviation ",
+    "fieldName" : "state",
+    "position" : 3,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728311,
+    "cachedContents" : {
+      "non_null" : "10738",
+      "largest" : "WY",
+      "top" : [ {
+        "item" : "MD",
+        "count" : "209"
+      }, {
+        "item" : "AR",
+        "count" : "209"
+      }, {
+        "item" : "AK",
+        "count" : "209"
+      }, {
+        "item" : "CA",
+        "count" : "209"
+      }, {
+        "item" : "CO",
+        "count" : "209"
+      }, {
+        "item" : "CT",
+        "count" : "209"
+      }, {
+        "item" : "AL",
+        "count" : "209"
+      }, {
+        "item" : "DE",
+        "count" : "209"
+      }, {
+        "item" : "FL",
+        "count" : "209"
+      }, {
+        "item" : "GA",
+        "count" : "209"
+      }, {
+        "item" : "HI",
+        "count" : "209"
+      }, {
+        "item" : "IA",
+        "count" : "209"
+      }, {
+        "item" : "ID",
+        "count" : "209"
+      }, {
+        "item" : "IL",
+        "count" : "209"
+      }, {
+        "item" : "IN",
+        "count" : "209"
+      }, {
+        "item" : "AZ",
+        "count" : "209"
+      }, {
+        "item" : "KY",
+        "count" : "209"
+      }, {
+        "item" : "LA",
+        "count" : "209"
+      }, {
+        "item" : "MA",
+        "count" : "209"
+      }, {
+        "item" : "ME",
+        "count" : "209"
+      } ],
+      "null" : "63900",
+      "smallest" : "AK",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069724,
+    "name" : "Tests",
+    "dataTypeName" : "text",
+    "description" : "National/Regional level data: Number of tests performed for the current week",
+    "fieldName" : "tests",
+    "position" : 4,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728310,
+    "cachedContents" : {
+      "non_null" : "40406",
+      "largest" : "9998",
+      "top" : [ {
+        "item" : ".",
+        "count" : "10739"
+      }, {
+        "item" : "*",
+        "count" : "2277"
+      }, {
+        "item" : "0",
+        "count" : "50"
+      }, {
+        "item" : "858",
+        "count" : "35"
+      }, {
+        "item" : "895",
+        "count" : "25"
+      }, {
+        "item" : "902",
+        "count" : "23"
+      }, {
+        "item" : "1101",
+        "count" : "23"
+      }, {
+        "item" : "988",
+        "count" : "23"
+      }, {
+        "item" : "724",
+        "count" : "22"
+      }, {
+        "item" : "1066",
+        "count" : "22"
+      }, {
+        "item" : "972",
+        "count" : "21"
+      }, {
+        "item" : "1107",
+        "count" : "21"
+      }, {
+        "item" : "1015",
+        "count" : "21"
+      }, {
+        "item" : "973",
+        "count" : "20"
+      }, {
+        "item" : "1125",
+        "count" : "20"
+      }, {
+        "item" : "1437",
+        "count" : "20"
+      }, {
+        "item" : "1818",
+        "count" : "20"
+      }, {
+        "item" : "1736",
+        "count" : "20"
+      }, {
+        "item" : "1407",
+        "count" : "20"
+      }, {
+        "item" : "1067",
+        "count" : "19"
+      } ],
+      "null" : "34232",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069723,
+    "name" : "Detections",
+    "dataTypeName" : "text",
+    "description" : "National/Regional level data: Number of positive detections for the current week ",
+    "fieldName" : "detections",
+    "position" : 5,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728309,
+    "cachedContents" : {
+      "non_null" : "40406",
+      "largest" : "9995",
+      "top" : [ {
+        "item" : ".",
+        "count" : "10739"
+      }, {
+        "item" : "*",
+        "count" : "2277"
+      }, {
+        "item" : "0",
+        "count" : "1259"
+      }, {
+        "item" : "5",
+        "count" : "417"
+      }, {
+        "item" : "6",
+        "count" : "375"
+      }, {
+        "item" : "8",
+        "count" : "354"
+      }, {
+        "item" : "9",
+        "count" : "319"
+      }, {
+        "item" : "7",
+        "count" : "319"
+      }, {
+        "item" : "11",
+        "count" : "281"
+      }, {
+        "item" : "13",
+        "count" : "274"
+      }, {
+        "item" : "10",
+        "count" : "273"
+      }, {
+        "item" : "12",
+        "count" : "272"
+      }, {
+        "item" : "15",
+        "count" : "272"
+      }, {
+        "item" : "17",
+        "count" : "253"
+      }, {
+        "item" : "20",
+        "count" : "247"
+      }, {
+        "item" : "16",
+        "count" : "242"
+      }, {
+        "item" : "14",
+        "count" : "235"
+      }, {
+        "item" : "18",
+        "count" : "234"
+      }, {
+        "item" : "25",
+        "count" : "229"
+      }, {
+        "item" : "22",
+        "count" : "227"
+      } ],
+      "null" : "34232",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069722,
+    "name" : "Percent_pos",
+    "dataTypeName" : "text",
+    "description" : "National/Regional level data: Weekly % test positivity for the current week",
+    "fieldName" : "percent_pos",
+    "position" : 6,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728308,
+    "cachedContents" : {
+      "non_null" : "74638",
+      "largest" : "9.99",
+      "top" : [ {
+        "item" : ".",
+        "count" : "10739"
+      }, {
+        "item" : "0.00",
+        "count" : "8744"
+      }, {
+        "item" : "0.07",
+        "count" : "628"
+      }, {
+        "item" : "0.08",
+        "count" : "611"
+      }, {
+        "item" : "0.11",
+        "count" : "587"
+      }, {
+        "item" : "0.09",
+        "count" : "585"
+      }, {
+        "item" : "0.12",
+        "count" : "577"
+      }, {
+        "item" : "0.06",
+        "count" : "558"
+      }, {
+        "item" : "0.10",
+        "count" : "531"
+      }, {
+        "item" : "0.05",
+        "count" : "529"
+      }, {
+        "item" : "0.13",
+        "count" : "507"
+      }, {
+        "item" : "0.14",
+        "count" : "500"
+      }, {
+        "item" : "0.04",
+        "count" : "479"
+      }, {
+        "item" : "0.16",
+        "count" : "477"
+      }, {
+        "item" : "0.15",
+        "count" : "461"
+      }, {
+        "item" : "0.21",
+        "count" : "434"
+      }, {
+        "item" : "0.19",
+        "count" : "421"
+      }, {
+        "item" : "0.23",
+        "count" : "421"
+      }, {
+        "item" : "0.17",
+        "count" : "416"
+      }, {
+        "item" : "0.20",
+        "count" : "410"
+      } ],
+      "null" : "0",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 622069721,
+    "name" : "Subtype",
+    "dataTypeName" : "text",
+    "description" : "The parainfluenza virus and common human coronavirus subtypes reported to NREVSS",
+    "fieldName" : "subtype",
+    "position" : 7,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728307,
+    "cachedContents" : {
+      "non_null" : "44346",
+      "largest" : "PIV 4",
+      "top" : [ {
+        "item" : "Combined Type",
+        "count" : "10114"
+      }, {
+        "item" : "PIV 2",
+        "count" : "4279"
+      }, {
+        "item" : "HKU1",
+        "count" : "4279"
+      }, {
+        "item" : "PIV 4",
+        "count" : "4279"
+      }, {
+        "item" : "NL63",
+        "count" : "4279"
+      }, {
+        "item" : "229E",
+        "count" : "4279"
+      }, {
+        "item" : "PIV 3",
+        "count" : "4279"
+      }, {
+        "item" : "PIV 1",
+        "count" : "4279"
+      }, {
+        "item" : "OC43",
+        "count" : "4279"
+      } ],
+      "null" : "30292",
+      "smallest" : "229E",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069720,
+    "name" : "Pathogen",
+    "dataTypeName" : "text",
+    "description" : "Virus for which the test was performed ",
+    "fieldName" : "pathogen",
+    "position" : 8,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728306,
+    "cachedContents" : {
+      "non_null" : "74637",
+      "largest" : "SARS-COV-2",
+      "top" : [ {
+        "item" : "HCOV",
+        "count" : "21395"
+      }, {
+        "item" : "PIV",
+        "count" : "21395"
+      }, {
+        "item" : "RSV",
+        "count" : "9622"
+      }, {
+        "item" : "SARS-COV-2",
+        "count" : "9388"
+      }, {
+        "item" : "HMPV",
+        "count" : "4279"
+      }, {
+        "item" : "Adenovirus",
+        "count" : "4279"
+      }, {
+        "item" : "RV/EV",
+        "count" : "4279"
+      } ],
+      "null" : "1",
+      "smallest" : "Adenovirus",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069719,
+    "name" : "Posted",
+    "dataTypeName" : "calendar_date",
+    "description" : "Date that this dataset was published",
+    "fieldName" : "posted",
+    "position" : 9,
+    "renderTypeName" : "calendar_date",
+    "tableColumnId" : 163728305,
+    "cachedContents" : {
+      "non_null" : "74638",
+      "largest" : "2026-12-18T00:00:00.000",
+      "top" : [ {
+        "item" : "2026-12-18T00:00:00.000",
+        "count" : "74638"
+      } ],
+      "null" : "0",
+      "smallest" : "2026-12-18T00:00:00.000",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : { }
+  }, {
+    "id" : 622069718,
+    "name" : "Tests_3wma",
+    "dataTypeName" : "text",
+    "description" : "State level data for RSV and SARS-CoV-2: The 3-week moving average of the weekly number of PCR tests performed for the current, previous, and following weeks",
+    "fieldName" : "tests_3wma",
+    "position" : 10,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728304,
+    "cachedContents" : {
+      "non_null" : "74638",
+      "largest" : "999",
+      "top" : [ {
+        "item" : ".",
+        "count" : "65292"
+      }, {
+        "item" : "*",
+        "count" : "1837"
+      }, {
+        "item" : "2",
+        "count" : "65"
+      }, {
+        "item" : "5",
+        "count" : "57"
+      }, {
+        "item" : "3",
+        "count" : "56"
+      }, {
+        "item" : "6",
+        "count" : "55"
+      }, {
+        "item" : "1",
+        "count" : "54"
+      }, {
+        "item" : "4",
+        "count" : "46"
+      }, {
+        "item" : "7",
+        "count" : "43"
+      }, {
+        "item" : "10",
+        "count" : "37"
+      }, {
+        "item" : "0",
+        "count" : "33"
+      }, {
+        "item" : "9",
+        "count" : "32"
+      }, {
+        "item" : "8",
+        "count" : "31"
+      }, {
+        "item" : "14",
+        "count" : "31"
+      }, {
+        "item" : "11",
+        "count" : "30"
+      }, {
+        "item" : "13",
+        "count" : "26"
+      }, {
+        "item" : "12",
+        "count" : "24"
+      }, {
+        "item" : "22",
+        "count" : "23"
+      }, {
+        "item" : "15",
+        "count" : "23"
+      }, {
+        "item" : "26",
+        "count" : "20"
+      } ],
+      "null" : "0",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 622069717,
+    "name" : "Detections_5wma",
+    "dataTypeName" : "text",
+    "description" : "State level data for RSV and SARS-CoV-2: The 5-week moving average of positive test volume for the current and previous 4 weeks",
+    "fieldName" : "detections_5wma",
+    "position" : 11,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728303,
+    "cachedContents" : {
+      "non_null" : "74638",
+      "largest" : "995",
+      "top" : [ {
+        "item" : ".",
+        "count" : "65292"
+      }, {
+        "item" : "*",
+        "count" : "1837"
+      }, {
+        "item" : "0",
+        "count" : "1147"
+      }, {
+        "item" : "5",
+        "count" : "241"
+      }, {
+        "item" : "6",
+        "count" : "212"
+      }, {
+        "item" : "8",
+        "count" : "200"
+      }, {
+        "item" : "7",
+        "count" : "179"
+      }, {
+        "item" : "9",
+        "count" : "173"
+      }, {
+        "item" : "10",
+        "count" : "155"
+      }, {
+        "item" : "11",
+        "count" : "147"
+      }, {
+        "item" : "12",
+        "count" : "124"
+      }, {
+        "item" : "13",
+        "count" : "119"
+      }, {
+        "item" : "15",
+        "count" : "111"
+      }, {
+        "item" : "16",
+        "count" : "108"
+      }, {
+        "item" : "14",
+        "count" : "107"
+      }, {
+        "item" : "17",
+        "count" : "89"
+      }, {
+        "item" : "19",
+        "count" : "84"
+      }, {
+        "item" : "24",
+        "count" : "81"
+      }, {
+        "item" : "26",
+        "count" : "80"
+      }, {
+        "item" : "18",
+        "count" : "78"
+      } ],
+      "null" : "0",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  }, {
+    "id" : 622069716,
+    "name" : "Percent_Pos_3wma",
+    "dataTypeName" : "text",
+    "description" : "State level data for RSV and SARS-CoV-2: The 3-week moving average of the weekly % test positivity for the current, previous, and following weeks",
+    "fieldName" : "percent_pos_3wma",
+    "position" : 12,
+    "renderTypeName" : "text",
+    "tableColumnId" : 163728302,
+    "cachedContents" : {
+      "non_null" : "74638",
+      "largest" : "9.98",
+      "top" : [ {
+        "item" : ".",
+        "count" : "65292"
+      }, {
+        "item" : "0.00",
+        "count" : "1027"
+      }, {
+        "item" : "0.16",
+        "count" : "32"
+      }, {
+        "item" : "0.25",
+        "count" : "30"
+      }, {
+        "item" : "0.29",
+        "count" : "30"
+      }, {
+        "item" : "0.41",
+        "count" : "30"
+      }, {
+        "item" : "0.30",
+        "count" : "29"
+      }, {
+        "item" : "0.23",
+        "count" : "29"
+      }, {
+        "item" : "0.27",
+        "count" : "29"
+      }, {
+        "item" : "0.22",
+        "count" : "29"
+      }, {
+        "item" : "0.52",
+        "count" : "28"
+      }, {
+        "item" : "0.20",
+        "count" : "28"
+      }, {
+        "item" : "0.19",
+        "count" : "28"
+      }, {
+        "item" : "0.14",
+        "count" : "28"
+      }, {
+        "item" : "0.54",
+        "count" : "27"
+      }, {
+        "item" : "0.68",
+        "count" : "27"
+      }, {
+        "item" : "0.36",
+        "count" : "27"
+      }, {
+        "item" : "0.75",
+        "count" : "27"
+      }, {
+        "item" : "0.42",
+        "count" : "26"
+      }, {
+        "item" : "25.00",
+        "count" : "26"
+      } ],
+      "null" : "0",
+      "smallest" : ".",
+      "count" : "74638",
+      "cardinality" : "74638"
+    },
+    "format" : {
+      "decimalSeparator" : ".",
+      "groupSeparator" : ","
+    }
+  } ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "custom_fields" : {
+      "Data Quality" : {
+        "Footnotes" : "Adenovirus: Adenovirus detections reported to NREVSS from respiratory specimen testing (for example, nasopharyngeal swabs). There are over 100 adenovirus types. Most commercial laboratory tests do not distinguish type without further identification. HMPV: Human metapneumovirus types A and B are not reported separately by laboratories participating in NREVSS.  HCOV: Human coronavirus types HKU1, OC43, 229E, and NL63 are individually reported and summarized in aggregate under “Combined Type”. At the HHS regional level only percentage positivity is reported. PIV: Parainfluenza virus types 1 through 4 are individually reported and summarized in aggregate under “Combined Type”. At the HHS regional level only percentage positivity is reported. RV/EV: Most diagnostic assays are not able to distinguish rhinoviruses from enteroviruses and have a combined single target for both viruses. Therefore, RV/EV results are reported in a combined category via NREVSS.  RSV: Respiratory syncytial virus types A and B are reported but not shown separately in this dataset. State-level data are only included when two or more labs report RSV RT-PCR testing data for at least 36 of the prior 52 weeks with an average of 10 tests per week. If data for a state are unavailable, we recommend reviewing the trends of the HHS Region level that contains the state of interest.  SARS-COV-2: Severe acute respiratory syndrome coronavirus 2. State level data are only included when two or more labs report SARS-COV-2 testing data for at least 30 of the previous 52 weeks with an average of 10 tests per week. If data for a state are unavailable, we recommend reviewing the trends of the HHS Region level that contains the state of interest.  Influenza viruses: Data displayed on the dashboard are provided by clinical and public health laboratories and shared through the influenza virologic surveillance system. Flu data are available here: https://www.cdc.gov/fluview/?CDC_AAref_Val=https://www.cdc.gov/flu/weekly/overview.htm. To protect confidentiality, detections between 1–4 (and their corresponding test counts) are suppressed and shown as “*”.  The data that are unavailable are shown as “.”. ",
+        "Suggested Citation" : "Centers for Disease Control and Prevention. Percent positivity of respiratory viruses by nucleic acid amplification tests (NAATs), as reported on the National Respiratory and Enteric Virus Surveillance System (NRVESS) Dashboard.",
+        "Geographic Unit of Analysis" : "National; HHS Region; State",
+        "Analytical Methods Reference" : "https://www.cdc.gov/mmwr/volumes/72/wr/mm7219e1.htm  https://academic.oup.com/jid/article/216/3/345/3860464 https://www.cdc.gov/mmwr/volumes/72/wr/mm7214a1.htm "
+      },
+      "Common Core" : {
+        "Contact Email" : "nrevss@cdc.gov",
+        "Language" : "English",
+        "Contact Name" : "Surveillance and Analytics Team",
+        "Update Frequency" : "Weekly",
+        "Temporal Applicability" : "Data from 2019-07-06 to present ",
+        "Program Code" : "009:026",
+        "Geographic Coverage" : "US",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      },
+      "Common Core 3" : {
+        "Status" : "Completed",
+        "Contact Email" : "nrevss@cdc.gov",
+        "Language" : "English",
+        "Geographic Name" : "US",
+        "Contact Name" : "Surveillance and Analytics Team",
+        "Access Rights" : "public",
+        "Update Frequency" : "Weekly",
+        "Temporal Applicability" : "Data from 2019-07-06 to present ",
+        "Program Code" : "009:026",
+        "Restriction Status" : "Public",
+        "Bureau Code" : "009:20",
+        "Public Access Level" : "public"
+      }
+    },
+    "rowLabel" : "Reporting Week by Geographic Region ",
+    "availableDisplayTypes" : [ "table", "fatrow", "page" ]
+  },
+  "owner" : {
+    "id" : "jrex-gx4n",
+    "displayName" : "Surveillance and Analytics Team",
+    "screenName" : "Surveillance and Analytics Team",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "jrex-gx4n",
+    "displayName" : "Surveillance and Analytics Team",
+    "screenName" : "Surveillance and Analytics Team",
+    "type" : "interactive",
+    "flags" : [ "acceptedEula", "mayBeStoriesCoOwner" ]
+  },
+  "tags" : [ "rsv", "human metapneumovirus", "human coronaviruses", "sars-cov-2", "chronic lower respiratory disease", "adenovirus", "rhinovirus", "parainfluenza virus" ],
+  "flags" : [ "default", "ownerMayBeContacted", "restorable", "restorePossibleForType" ]
+}

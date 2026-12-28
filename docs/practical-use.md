@@ -2,7 +2,7 @@
 
 ## Where this fits
 
-Use this audit to record what a surveillance extract contains, which rows can contribute to a count ratio, and what needs review. The Centers for Disease Control and Prevention (CDC) example contains real aggregate counts of test results; the clinic and report-vintage examples are invented. The audit does not estimate all infections or reconstruct CDC history from one release.
+Use this audit to record what a surveillance extract contains, which rows can contribute to a count ratio, and what needs review. The Centers for Disease Control and Prevention (CDC) example contains real aggregate counts of test results; the clinic and report-vintage examples are invented. The audit cannot estimate all infections or reconstruct the full history of CDC revisions.
 
 ## Input and output contract
 
@@ -30,7 +30,14 @@ python src/public_audit.py --output /tmp/public-audit
 
 The checked-in [preflight output](../examples/snapshot_preflight.json) reports 123 rows, 123 expected slots, and no invalid or unavailable slots. The [analysis](../results_public/report.md) keeps each viral category's denominator separate. Complete rows within this selection do not establish complete participation by laboratories. The adapter interprets `posted` as a release/update date. The captured column metadata do not establish individual specimen or testing dates; this assumption is recorded in [assumptions](assumptions.md).
 
-For a later capture, use `fetch_public.py --output snapshots/new_capture`, preserve the earlier directory, run preflight, then compare releases with `compare_snapshots.py`. Capture dates are observations of availability, not proof of the provider's first release time.
+To compare the two saved CDC downloads offline, run the following commands from the repository root. Choose a fresh output directory.
+
+```sh
+python src/validate_snapshot.py --snapshot data/public-2026-12-28
+python src/compare_snapshots.py --old data/public --new data/public-2026-12-28 --output my-results/comparison
+```
+
+The [release and window study](../studies/release-windows/README.md) shows how to compare pooled positivity while holding the weeks fixed. For another download, use `python src/fetch_public.py --output snapshots/new_capture` and validate it separately. Preserve both original directories.
 
 ## Checks before relying on a result
 
@@ -40,11 +47,11 @@ The operator should verify the source URL and scope, read the capture date, and 
 
 Read the [assumption register](assumptions.md), [glossary](glossary.md), and [reference audit](reference-audit.json) alongside a result.
 
-There is one genuine CDC capture, so the bundled project cannot measure historical revision rates. There are no laboratory-level reporting denominators or linked patient records. The preflight checks are structural and reproducible, not evidence of national representativeness, laboratory accuracy, clinical performance, or readiness for operational surveillance.
+The two CDC captures show differences between saved values. They cannot tell us when or why any revision occurred. There are no laboratory-level reporting denominators or linked patient records. The preflight checks are structural and reproducible, not evidence of national representativeness, laboratory accuracy, clinical performance, or readiness for operational surveillance.
 
 ## Next improvements
 
-1. Archive scheduled captures with explicit retention. Acceptance: two independently retrieved, dated releases reproduce a comparison without changing either original.
+1. Extend the archive beyond two downloads. Keep each dated capture intact and document gaps in collection.
 2. Add contract migration fixtures. Acceptance: a documented provider schema change is rejected by version 1.0 and accepted only by a separately tested migration.
 3. Add laboratory participation denominators if publicly documented. Acceptance: coverage states its exact eligible-laboratory definition and never substitutes extract completeness.
 4. Add an example downstream consumer of the diagnostic contract. Acceptance: it handles passed, review, rejected, and unknown additive codes without matching human messages or discarding flagged data automatically.

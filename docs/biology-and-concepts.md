@@ -30,7 +30,7 @@ The analysis pools weeks by summing numerators and denominators, so a week with 
 
 The observation week is the surveillance reference week assigned by the source. CDC describes collection-week reporting, but this extract does not contain individual collection or testing dates ([CDC, 2025a](https://www.cdc.gov/nrevss/php/dashboard/index.html)). An issue date describes when a version became available for analysis. A later correction can change the value attached to an earlier week. A retrospective dataset may therefore contain information that an analyst could not have known at the time. [Mellor et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/42832413/) explain why this distinction matters when evaluating surveillance indicators.
 
-Our pinned CDC file is one captured release. The adapter treats its `posted` field as release/update metadata, an explicit [assumption](assumptions.md), rather than a patient-level reporting-delay measurement. The separate synthetic vintage example demonstrates how actual issue dates can support as-of selection; it does not reconstruct an unavailable CDC history. Missing, not-yet-due, and zero are kept distinct.
+The [two CDC downloads](../studies/release-windows/README.md) show how counts for the same weeks differed between October 20 and December 28, 2026. The [publication date](assumptions.md) in `posted` cannot tell us when a laboratory submitted a result or why a count changed. The separate synthetic example uses invented issue dates to select reports available by a particular day. It keeps missing, not-yet-due and zero distinct.
 
 ## Aggregation and seasonality need care
 

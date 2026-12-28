@@ -4,3 +4,9 @@
 # These captured JSON bytes are covered by the public snapshot fingerprint.
 data/public/*.json -text
 docs/figures/**/*.svg -whitespace linguist-generated
+
+# Retain the CDC metadata bytes and reproducible study exports on every checkout.
+data/public-2026-12-28/*.json -text
+studies/release-windows/results/*.json text eol=lf
+studies/release-windows/results/*.html text eol=lf
+studies/release-windows/results/*.svg text eol=lf

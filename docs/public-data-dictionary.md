@@ -2,7 +2,7 @@
 
 ## Pinned real CDC extract
 
-`data/public/nrevss_national_2026.csv` is the unedited CSV returned by the filtered API URL in `manifest.json`.
+The [October 20](../data/public/manifest.json) and [December 28](../data/public-2026-12-28/manifest.json) downloads use the same fields. Each directory contains an unedited `nrevss_national_2026.csv` from the filtered API URL in its manifest.
 
 | Field | Meaning and treatment |
 | --- | --- |

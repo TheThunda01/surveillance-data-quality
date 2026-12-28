@@ -1,6 +1,6 @@
 # Weekly test counts and pooled positivity
 
-The shaded dates on the weekly charts show which observations the longest exclusion window drops. For the saved release, the 28-day cutoff drops three observed weeks. HMPV pooled positivity then rises by 0.187 percentage points, while 92.9% of tests remain in the denominator.
+The shaded dates on the weekly charts show which observations the longest exclusion window drops. For the October 20 download, the 28-day cutoff drops three observed weeks. HMPV pooled positivity then rises by 0.187 percentage points, while 92.9% of tests remain in the denominator.
 
 Read across each row. The left panel shows weekly test counts. The right panel shows how much pooled positivity changes and what share of that category’s tests remain in each window.
 
@@ -14,7 +14,7 @@ Filter the [archived CDC rows](../data/public/nrevss_national_2026.csv) to `path
 - The cutoff date was September 22, 2026, 28 days before the [October 20 download](../data/public/manifest.json). The last eligible week ended September 19. The 38 eligible weeks give 100 × 24,015 / 735,578 = **3.265%**.
 - Subtracting the eligible counts from the full counts leaves 360 positive tests out of 56,386 in the three excluded weeks, or **0.638%**.
 
-The [window comparison](../results_public/trailing_window_sensitivity.csv) subtracts the full-window percentage from each shorter-window percentage before rounding. The HMPV change is **+0.187 percentage points**. Comparing revisions would require observations for the same weeks from more than one release. See the [source methods](public-data-methods.md) and [original report](../results_public/report.md).
+The [window comparison](../results_public/trailing_window_sensitivity.csv) subtracts the full-window percentage from each shorter-window percentage before rounding. The HMPV change is **+0.187 percentage points**. The [release and window study](../studies/release-windows/README.md) repeats both calculations for the same dates in the December 28 download. See the [source methods](public-data-methods.md) and [original report](../results_public/report.md).
 
 ## When a change rounds to zero
 

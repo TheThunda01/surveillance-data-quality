@@ -1,6 +1,8 @@
 # Surveillance data quality
 
-Across 41 weeks of [CDC laboratory data](https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb), 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Excluding the last three weeks raised the pooled percentage to 3.265%. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
+In the October 20, 2026 download covering 41 weeks of [CDC laboratory data](https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb), 3.078% of reported tests for human metapneumovirus (HMPV) were positive. Excluding the last three weeks raised the pooled percentage to 3.265%. [Compare the counts for both windows](results_public/trailing_window_sensitivity.csv).
+
+**What changed in the December download?** Over the same 41 weeks, HMPV positivity fell from 3.0778% to 3.0407%. Dropping the last three weeks raised it in both downloads. [Compare the two releases](studies/release-windows/README.md) · [View the figure](studies/release-windows/results/hmpv.svg) · [Check the counts](studies/release-windows/results/windows.csv)
 
 ## Why this project
 
@@ -34,18 +36,20 @@ You need Python 3.12 or later. No third-party packages or network access are nee
 
 ```sh
 python src/public_audit.py --output my-results/public
+python studies/release-windows/release_windows.py --check
 python src/vintage_audit.py --output my-results/vintages
 python src/audit.py --output my-results/synthetic
 python -m unittest discover -s tests -v
 ```
 
-Run these commands from the repository root. The public analysis verifies the pinned file's SHA-256 checksum, a fingerprint of its bytes, before reading its records. The commands write to three separate directories under `my-results/`, preserving the committed examples linked below. Omitting `--output` replaces files in the corresponding committed result directory.
+Run these commands from the repository root. The public analysis verifies the pinned file's SHA-256 checksum, a fingerprint of its bytes, before reading its records. The study's `--check` option verifies all six saved outputs in memory. The three audit commands write to separate directories under `my-results/`. Omitting `--output` from those audits replaces files in their corresponding result directories.
 
 The generated public report links to the manifest for the snapshot you used and to the methods in this checkout. Keep those files in their relative locations when moving the report. On Windows, links across drives use local file URLs, so check them before sharing.
 
 | Example | Input | What to read |
 | --- | --- | --- |
 | Real public-data audit | 123 CDC national series-week rows from January 3–October 10, 2026 | [Results and sensitivity analysis](results_public/report.md) |
+| Release and window study | October and December downloads for the same 41 weeks | [Paired estimates, figure and offline report](studies/release-windows/README.md) |
 | As-of report histories | Explicitly synthetic issue dates and revisions | [Vintage analysis](results_vintages/report.md) |
 | Basic SQL audit | Explicitly synthetic clinic reports with planted errors | [Basic audit](results/report.md) |
 
@@ -69,7 +73,7 @@ The [diagnostic contract and stable codes](docs/diagnostics.md) separate malform
 
 The [denominator and window-sensitivity view](docs/denominator-visualization.md) shows weekly test counts beside the change in pooled positivity when recent weeks are excluded. It reconciles every plotted window to the saved counts and preserves each category's denominator.
 
-All **123 requested series-week records** were present and usable in the captured file: 41 weeks for each of three categories. Their count-derived percentages agreed with the source's displayed percentages within two-decimal rounding.
+In the October download, all **123 requested series-week records** were present and usable across 41 weeks for each of three categories. Their count-derived percentages agreed with the source's displayed percentages within two-decimal rounding.
 
 | CDC series | Positive tests / tests in the selected window | Pooled positivity |
 | --- | ---: | ---: |
@@ -127,9 +131,9 @@ python src/public_audit.py --snapshot snapshots/new_capture --output results_new
 python src/compare_snapshots.py --old data/public --new snapshots/new_capture --output results_comparison
 ```
 
-In the comparison output, `changed_slots` counts weeks with different measurements or availability. A second counter, `posted_date_only_slots`, counts weeks with the same reported values and a different posting date. The CSV includes both posting dates. A blank `posted_date_changed` means at least one date was unavailable. The bundled data contain one real capture, so testing this distinction uses synthetic release pairs.
+In the comparison output, `changed_slots` counts weeks with different measurements or availability. A second counter, `posted_date_only_slots`, counts weeks with the same reported values and a different posting date. The CSV includes both posting dates. A blank `posted_date_changed` means at least one date was unavailable. The [two saved CDC downloads](studies/release-windows/README.md) have 123 changed measurements and no date-only changes. The study includes a labeled synthetic example of a date-only change.
 
-The adapter treats `posted` as release/update-date metadata. The captured metadata do not establish a specimen, testing, or individual laboratory submission time; see the [timing assumptions](docs/assumptions.md).
+The [December metadata](data/public-2026-12-28/source_metadata.json) define `posted` as the dataset publication date. These [dates](docs/assumptions.md) cannot establish individual laboratory submission times.
 
 ## Documentation
 
@@ -147,7 +151,7 @@ The adapter treats `posted` as release/update-date metadata. The captured metada
 | [Synthetic SQL methods](docs/methods.md) | Original audit methods and supporting references |
 | [Public data dictionary](docs/public-data-dictionary.md) | Aggregate and report-vintage fields |
 | [Synthetic dictionary](docs/data-dictionary.md) | Original synthetic clinic schema |
-| [Data provenance](data/public/manifest.json) | Exact source query, hashes, timestamp, and reuse note |
+| [October](data/public/manifest.json) and [December](data/public-2026-12-28/manifest.json) provenance | Exact source queries, hashes, timestamps and reuse notes |
 | [Practical use](docs/practical-use.md) | Input/output contract, worked use, failure behavior, next steps |
 | [Literature review](docs/literature-review.md) | Bounded evidence appraisal and implementation consequences |
 | [Search log](docs/search-log.json) | Exact searches, retrieved IDs, and screening decisions |
@@ -159,4 +163,4 @@ The adapter treats `posted` as release/update-date metadata. The captured metada
 
 Run `python -m unittest discover -s tests -v`. Tests include malformed manifests, metadata/schema identity, unchanged input files, missing versus zero, duplicate quarantine, revision cutoffs, and undefined denominator ratios. Review [contribution and reproducibility expectations](CONTRIBUTING.md) before adapting the schema.
 
-Source: **CDC NREVSS**. The raw public records are retained unedited and are also available free from the [CDC dataset](https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb). Use of these materials and links does not imply endorsement by CDC, the Department of Health and Human Services (HHS), or the U.S. government. See [CDC's reuse policy](https://www.cdc.gov/other/agencymaterials.html) and the manifest's license note. Repository code uses the MIT license; the synthetic fixtures were generated for this project.
+Source: **CDC NREVSS**. The raw public records are retained unedited and are also available free from the [CDC dataset](https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb). Use of these materials and links does not imply endorsement by CDC, ATSDR, the Department of Health and Human Services (HHS), or the U.S. government. See [CDC's reuse policy](https://www.cdc.gov/other/agencymaterials.html) and the manifest's license note. Repository code uses the MIT license; the synthetic fixtures were generated for this project.

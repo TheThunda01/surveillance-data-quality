@@ -1,0 +1,36 @@
+{
+  "dataset_id": "rgnm-fkqb",
+  "source": "CDC National Respiratory and Enteric Virus Surveillance System (NREVSS)",
+  "source_page": "https://data.cdc.gov/Laboratory-Surveillance/Percent-positivity-of-respiratory-viruses-by-nucle/rgnm-fkqb",
+  "selection": {
+    "level": "National",
+    "subtype": "Combined Type",
+    "pathogens": [
+      "Adenovirus",
+      "HMPV",
+      "PIV"
+    ],
+    "first_week_end": "2026-01-03",
+    "last_week_end": "2026-10-10"
+  },
+  "earlier": {
+    "retrieved_at_utc": "2026-10-20T16:58:50.140689+00:00",
+    "download_url": "https://data.cdc.gov/resource/rgnm-fkqb.csv?%24where=level+%3D+%27National%27+AND+subtype+%3D+%27Combined+Type%27+AND+pathogen+in+%28%27Adenovirus%27%2C%27HMPV%27%2C%27PIV%27%29+AND+mmwrweek_end+%3E%3D+%272026-01-03T00%3A00%3A00.000%27+AND+mmwrweek_end+%3C%3D+%272026-10-10T00%3A00%3A00.000%27&%24order=mmwrweek_end+ASC%2C+pathogen+ASC&%24limit=5000",
+    "posted_dates": [
+      "2026-10-16"
+    ],
+    "manifest_sha256": "dc825e5bc0b973845364bb9c62d72155e9ca68ff06aef0082fbbafc58b3b5d6c",
+    "data_sha256": "1ec420cf5a7e029b1f3649b1aebdc57c4000a0222aaf552077c1ab09b985808e",
+    "metadata_sha256": "afa309159ea57973a363c74e93af661734f6296ac9c0c6581a6914cadb74c4e7"
+  },
+  "later": {
+    "retrieved_at_utc": "2026-12-28T14:46:49.464829+00:00",
+    "download_url": "https://data.cdc.gov/resource/rgnm-fkqb.csv?%24where=level+%3D+%27National%27+AND+subtype+%3D+%27Combined+Type%27+AND+pathogen+in+%28%27Adenovirus%27%2C%27HMPV%27%2C%27PIV%27%29+AND+mmwrweek_end+%3E%3D+%272026-01-03T00%3A00%3A00.000%27+AND+mmwrweek_end+%3C%3D+%272026-10-10T00%3A00%3A00.000%27&%24order=mmwrweek_end+ASC%2C+pathogen+ASC&%24limit=5000",
+    "posted_dates": [
+      "2026-12-18"
+    ],
+    "manifest_sha256": "f28e95e984ede39f7b35c9fb9b4736bab77668794ca2001caf35b33a13e19769",
+    "data_sha256": "eb69e5475bc5e926f8801a38543689d4fc472948d02c9c7ededb955fcac6a623",
+    "metadata_sha256": "8dfbe6015c5358cd083cd2a0ae2a4d6e0a165ca66d4bf797ccb1785be6358a39"
+  }
+}

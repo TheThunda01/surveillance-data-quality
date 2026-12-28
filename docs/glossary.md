@@ -50,7 +50,7 @@ This page explains the scientific and computing terms used in the project. Field
 | Issue date | The date a version is recorded as becoming available. Synthetic `issued_on` explicitly represents this event. |
 | MMWR week | A surveillance calendar week used in Morbidity and Mortality Weekly Report data. This adapter accepts Saturday-ending source dates. The synthetic SQL example instead uses Monday starts and Sunday ends. |
 | Observation or reference week | The week to which an aggregate is assigned. It is distinct from the date the file was retrieved. |
-| Posted date | The source's `posted` field, interpreted by the adapter as release/update-date metadata. The captured metadata do not establish its complete meaning or a patient-level timeline. |
+| Posted date | The dataset publication date in `posted`, as defined in the [December metadata](../data/public-2026-12-28/source_metadata.json). It cannot establish a patient-level timeline. |
 | Release or snapshot | A saved state of the dataset. A capture date shows when this project retrieved it, not necessarily when it first became publicly available. |
 | Reporting delay | Time between two defined events. The synthetic basic audit uses week end to submission date; the vintage audit uses week end to issue date. No patient-level delay is inferred. |
 | Revision | A replacement or correction to a previously reported value. A full replacement must not be added to the old value as another batch. |

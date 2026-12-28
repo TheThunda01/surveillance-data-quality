@@ -12,9 +12,9 @@ This project checks those details in a small, reproducible workflow. Its real-da
 
 ## What it does
 
-The public-data audit checks a pinned 123-record extract covering 41 weeks and three laboratory categories. It verifies counts, matches records to the expected weekly calendar, preserves missing or suppressed values, and checks whether reported percentages agree with their numerators and denominators. It then shows how pooled summaries change when recent weeks are left out.
+The original public-data audit checks the October download of 123 records covering 41 weeks and three laboratory categories. It verifies counts, matches records to the expected weekly calendar, preserves missing or suppressed values, and checks whether reported percentages agree with their numerators and denominators. It then shows how pooled summaries change when recent weeks are left out.
 
-The version-history tool answers a different question: which reports could an analyst have used by a particular date? It selects the latest available version, keeps future revisions out, and distinguishes reports that are not yet due from reports that are overdue. Another tool compares two saved public releases when a later capture becomes available.
+The [release and window study](../studies/release-windows/README.md) holds the weeks fixed to compare counts in the October and December downloads. The synthetic version-history tool asks which reports an analyst could have used by a particular date. It selects the latest available version, keeps future revisions out, and distinguishes reports that are not yet due from reports that are overdue.
 
 ## Why it matters
 
